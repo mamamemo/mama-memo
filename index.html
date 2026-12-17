@@ -82,9 +82,11 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(1.95rem,7.4vw,2.85
 .prices{display:flex;gap:14px;align-items:baseline;margin-top:var(--s1);flex-wrap:wrap}
 .prices .p{display:inline-flex;align-items:baseline;gap:6px;font-weight:700;font-size:1.05rem;color:var(--navy)}
 .prices .p small{font-weight:500;font-size:.74rem;color:var(--muted)}
-.buy{display:flex;gap:18px;margin-top:4px;flex-wrap:wrap}
-.buy button{border:0;background:none;padding:0;font-family:inherit;font-weight:600;font-size:.82rem;color:var(--navy);cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:#d8d2c6}
-.buy button:hover{text-decoration-color:var(--navy)}
+.buy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.buy button{display:flex;align-items:center;justify-content:center;min-width:0;min-height:44px;padding:0 4px;border:0;border-radius:10px;background:var(--navy);color:#fff;font-family:var(--text);font-weight:700;font-size:.76rem;line-height:1.2;cursor:pointer;text-align:center}
+.buy button.alt{background:#fff;color:var(--navy);border:1px solid #cfc8bb}
+.buy button.solo{grid-column:1/-1}
+.buy button:active{opacity:.88}
 
 /* ---------- premium ---------- */
 .premium{background:var(--navy);color:#fff;margin-top:var(--s6);padding-top:var(--s6);padding-bottom:var(--s6)}
@@ -103,6 +105,8 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(1.95rem,7.4vw,2.85
 .premium .price .pdf,.premium .price .pdf b{color:#d9ae52}
 .premium-cta{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 36px;border-radius:12px;background:#d9ae52;color:#16233f;font-family:var(--text);font-weight:700;font-size:1rem;text-decoration:none;transition:opacity .15s ease}
 .premium-cta:active{opacity:.88}
+.premium .acts{display:flex;gap:10px;flex-wrap:nowrap;min-width:0}
+.premium .acts .premium-cta{flex:1 1 0;min-width:0;min-height:52px;padding:0 6px;font-size:.88rem}
 @media (min-width:640px){
   .premium .in{grid-template-columns:1fr 300px;grid-template-areas:"copy cover" "strip cover" "act cover";column-gap:var(--s5);row-gap:var(--s3);align-items:start}
   .premium .copy{grid-area:copy}
@@ -162,8 +166,8 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(1.95rem,7.4vw,2.85
 .pcard-foot{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:8px 0 14px}
 .pprice{display:inline-flex;align-items:baseline;gap:5px;font-weight:700;font-size:1.15rem;color:var(--navy)}
 .pprice small{font-size:.72rem;font-weight:500;color:var(--muted)}
-.pcard-cta{margin-top:auto;width:100%;min-height:44px;border:1px solid #d8d2c6;background:none;border-radius:10px;font-family:inherit;font-weight:600;font-size:.86rem;color:var(--navy);cursor:pointer}
-.pcard-cta:active{background:var(--tile)}
+.pcard-cta{margin-top:auto;width:100%;min-height:46px;border:0;background:var(--navy);border-radius:10px;font-family:var(--text);font-weight:700;font-size:.84rem;color:#fff;cursor:pointer}
+.pcard-cta:active{opacity:.88}
 
 /* ---------- steps ---------- */
 .steps{counter-reset:s;display:grid;gap:var(--s3);margin:0;padding:0;list-style:none;max-width:34em}
@@ -222,7 +226,7 @@ textarea{min-height:88px;resize:vertical}
 .faq details[open] summary::after{content:"–"}
 .faq p{color:var(--muted);font-size:.9rem;margin:10px 0 0}
 
-footer{color:var(--muted);font-size:.78rem;padding:var(--s5) 0 0;margin-top:var(--s7);border-top:1px solid var(--hair);line-height:2}
+footer{color:var(--muted);font-size:.78rem;padding:var(--s5) 0 112px;margin-top:var(--s7);border-top:1px solid var(--hair);line-height:2}
 
 /* ---------- fab ---------- */
 .fab{position:fixed;inset-inline-start:16px;bottom:16px;z-index:30;display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;font-size:.85rem;padding:12px 18px;border-radius:12px;box-shadow:0 10px 24px rgba(16,20,24,.18);transition:opacity .2s ease}
@@ -285,13 +289,9 @@ footer{color:var(--muted);font-size:.78rem;padding:var(--s5) 0 0;margin-top:var(
         <div class="shot"><img src="cover-mahbouba.jpg" alt="غلاف محبوبة في الأرض المقلوبة"></div>
         <h3>محبوبة في الأرض المقلوبة</h3>
         <p class="spec">١٤ صفحة · A4</p>
-        <div class="prices">
-          <span class="p"><small>مطبوع</small>٩٥</span>
-          <span class="p"><small>PDF</small>٥٥</span>
-        </div>
         <div class="buy">
-          <button class="wa" data-name="محبوبة في الأرض المقلوبة" data-type="مطبوع" data-price="95">اطلبي مطبوع</button>
-          <button class="wa" data-name="محبوبة في الأرض المقلوبة" data-type="PDF" data-price="55">اطلبي PDF</button>
+          <button class="wa" data-name="محبوبة في الأرض المقلوبة" data-type="مطبوع" data-price="95">اطلبي مطبوع ٩٥ ج</button>
+          <button class="wa alt" data-name="محبوبة في الأرض المقلوبة" data-type="PDF" data-price="55">اطلبي PDF ٥٥ ج</button>
         </div>
       </article>
 
@@ -299,13 +299,9 @@ footer{color:var(--muted);font-size:.78rem;padding:var(--s5) 0 0;margin-top:var(
         <div class="shot"><img src="cover-teta-nona.jpg" alt="غلاف تيتا نونا والباراشوت"></div>
         <h3>تيتا نونا والباراشوت</h3>
         <p class="spec">١٤ صفحة · A4</p>
-        <div class="prices">
-          <span class="p"><small>مطبوع</small>٩٥</span>
-          <span class="p"><small>PDF</small>٥٥</span>
-        </div>
         <div class="buy">
-          <button class="wa" data-name="تيتا نونا والباراشوت" data-type="مطبوع" data-price="95">اطلبي مطبوع</button>
-          <button class="wa" data-name="تيتا نونا والباراشوت" data-type="PDF" data-price="55">اطلبي PDF</button>
+          <button class="wa" data-name="تيتا نونا والباراشوت" data-type="مطبوع" data-price="95">اطلبي مطبوع ٩٥ ج</button>
+          <button class="wa alt" data-name="تيتا نونا والباراشوت" data-type="PDF" data-price="55">اطلبي PDF ٥٥ ج</button>
         </div>
       </article>
 
@@ -313,13 +309,9 @@ footer{color:var(--muted);font-size:.78rem;padding:var(--s5) 0 0;margin-top:var(
         <div class="shot"><img src="cover-ba3d-elsa3a.jpg" alt="غلاف بعد الساعة ١٢"></div>
         <h3>بعد الساعة ١٢</h3>
         <p class="spec">١١ صفحة · A4</p>
-        <div class="prices">
-          <span class="p"><small>مطبوع</small>٩٥</span>
-          <span class="p"><small>PDF</small>٥٥</span>
-        </div>
         <div class="buy">
-          <button class="wa" data-name="بعد الساعة ١٢" data-type="مطبوع" data-price="95">اطلبي مطبوع</button>
-          <button class="wa" data-name="بعد الساعة ١٢" data-type="PDF" data-price="55">اطلبي PDF</button>
+          <button class="wa" data-name="بعد الساعة ١٢" data-type="مطبوع" data-price="95">اطلبي مطبوع ٩٥ ج</button>
+          <button class="wa alt" data-name="بعد الساعة ١٢" data-type="PDF" data-price="55">اطلبي PDF ٥٥ ج</button>
         </div>
       </article>
 
@@ -327,13 +319,9 @@ footer{color:var(--muted);font-size:.78rem;padding:var(--s5) 0 0;margin-top:var(
         <div class="shot"><img src="cover-roza.jpg" alt="غلاف روزا روزا"></div>
         <h3>روزا روزا</h3>
         <p class="spec">١٦ صفحة · A4</p>
-        <div class="prices">
-          <span class="p"><small>مطبوع</small>٩٥</span>
-          <span class="p"><small>PDF</small>٥٥</span>
-        </div>
         <div class="buy">
-          <button class="wa" data-name="روزا روزا" data-type="مطبوع" data-price="95">اطلبي مطبوع</button>
-          <button class="wa" data-name="روزا روزا" data-type="PDF" data-price="55">اطلبي PDF</button>
+          <button class="wa" data-name="روزا روزا" data-type="مطبوع" data-price="95">اطلبي مطبوع ٩٥ ج</button>
+          <button class="wa alt" data-name="روزا روزا" data-type="PDF" data-price="55">اطلبي PDF ٥٥ ج</button>
         </div>
       </article>
 
@@ -350,13 +338,9 @@ footer{color:var(--muted);font-size:.78rem;padding:var(--s5) 0 0;margin-top:var(
         <div class="shot back"><img src="cover-ktakito-back.jpg" alt="ظهر كراسة تلوين كتاكيتو"></div>
         <h3>كراسة تلوين كتاكيتو</h3>
         <p class="spec">٢٥ صفحة · من سنة إلى سنتين</p>
-        <div class="prices">
-          <span class="p"><small>مطبوع</small>٧٠</span>
-          <span class="p"><small>PDF</small>٤٥</span>
-        </div>
         <div class="buy">
-          <button class="wa" data-name="كراسة تلوين كتاكيتو" data-type="مطبوع" data-price="70">اطلبي مطبوع</button>
-          <button class="wa" data-name="كراسة تلوين كتاكيتو" data-type="PDF" data-price="45">اطلبي PDF</button>
+          <button class="wa" data-name="كراسة تلوين كتاكيتو" data-type="مطبوع" data-price="70">اطلبي مطبوع ٧٠ ج</button>
+          <button class="wa alt" data-name="كراسة تلوين كتاكيتو" data-type="PDF" data-price="45">اطلبي PDF ٤٥ ج</button>
         </div>
       </article>
     </div>
@@ -370,18 +354,16 @@ footer{color:var(--muted);font-size:.78rem;padding:var(--s5) 0 0;margin-top:var(
         <div class="shot"><img src="cover-koti-koti.jpg" alt="غلاف طقم كوتي كوتي"></div>
         <h3>طقم كوتي كوتي</h3>
         <p class="spec">٨ كروت وغلاف · A6</p>
-        <div class="prices"><span class="p">٤٥ <small>جنيهًا</small></span></div>
         <div class="buy">
-          <button class="wa" data-name="طقم كوتي كوتي" data-type="طقم كروت" data-price="45">اطلبي على واتساب</button>
+          <button class="wa solo" data-name="طقم كوتي كوتي" data-type="طقم كروت" data-price="45">اطلبي ٤٥ ج</button>
         </div>
       </article>
       <article class="item">
-        <div class="shot empty"><span>ألوان شمع جامبو</span><small>ماما MeMo</small></div>
+        <div class="shot"><img src="crayons.jpg" alt="أقلام شمع ملوّنة بألوانها"></div>
         <h3>ألوان شمع جامبو</h3>
         <p class="spec">١٢ لونًا</p>
-        <div class="prices"><span class="p">٦٠ <small>جنيهًا</small></span></div>
         <div class="buy">
-          <button class="wa" data-name="ألوان شمع جامبو ١٢ لون" data-type="علبة ألوان" data-price="60">اطلبي على واتساب</button>
+          <button class="wa solo" data-name="ألوان شمع جامبو ١٢ لون" data-type="علبة ألوان" data-price="60">اطلبي ٦٠ ج</button>
         </div>
       </article>
     </div>
@@ -403,11 +385,10 @@ footer{color:var(--muted);font-size:.78rem;padding:var(--s5) 0 0;margin-top:var(
         <img src="premium-p2.jpg" alt="صفحة قبة الصخرة من الكراسة">
       </div>
       <div class="act">
-        <div class="price">
-          <span class="p"><span>مطبوع</span><b>٨٥</b><span>جنيهًا</span></span>
-          <span class="p pdf"><span>PDF</span><b>٤٥</b><span>جنيهًا</span></span>
+        <div class="acts">
+          <a class="premium-cta" href="#order-form" data-preselect="كراسة تلوين للكبار" data-type="مطبوع">اطلبي مطبوع ٨٥ ج</a>
+          <a class="premium-cta" href="#order-form" data-preselect="كراسة تلوين للكبار" data-type="PDF">اطلبي PDF ٤٥ ج</a>
         </div>
-        <a class="premium-cta" href="#order-form" data-preselect="كراسة تلوين للكبار" data-type="مطبوع">اطلبيها الآن</a>
       </div>
     </div>
   </section>
@@ -422,25 +403,22 @@ footer{color:var(--muted);font-size:.78rem;padding:var(--s5) 0 0;margin-top:var(
       <article class="pcard">
         <img class="pcard-pkg" src="pkg-1.jpg" alt="باكدج الفئة الأولى: روزا روزا وكوتي كوتي وكتاكيتو">
         <h3>باكدج الفئة الأولى</h3>
-        <div class="pcard-foot"><span class="pprice">٢١٠ <small>جنيهًا</small></span></div>
-        <button class="wa pcard-cta" data-name="باكدج الفئة الأولى" data-type="باكدج" data-price="210">اطلبي على واتساب</button>
+        <button class="wa pcard-cta" data-name="باكدج الفئة الأولى" data-type="باكدج" data-price="210">اطلبي ٢١٠ ج</button>
       </article>
 
       <article class="pcard">
         <img class="pcard-pkg" src="pkg-2.jpg" alt="باكدج الحكايات الثلاث: بعد الساعة ١٢ وتيتا نونا ومحبوبة">
         <h3>باكدج الحكايات الثلاث</h3>
-        <div class="pcard-foot"><span class="pprice">٢٥٠ <small>جنيهًا</small></span><span class="was">٢٨٥</span><span class="save">توفير ٣٥</span></div>
-        <button class="wa pcard-cta" data-name="باكدج الحكايات الثلاث" data-type="باكدج" data-price="250">اطلبي على واتساب</button>
+        <div class="pcard-foot"><span class="was">٢٨٥</span><span class="save">توفير ٣٥</span></div>
+        <button class="wa pcard-cta" data-name="باكدج الحكايات الثلاث" data-type="باكدج" data-price="250">اطلبي ٢٥٠ ج</button>
       </article>
 
       <article class="pcard">
-        <div class="pcard-shots solo">
-          <div class="ph"><span>الأطقم الخمسة</span><small>Mama MeMo</small></div>
-        </div>
+        <img class="pcard-pkg" src="pkg-five.jpg" alt="طقم كوتي كوتي">
         <h3>الأطقم الخمسة</h3>
         <p class="pcard-sub">خمسة أطقم كروت</p>
-        <div class="pcard-foot"><span class="pprice">٢٠٠ <small>جنيهًا</small></span><span class="was">٢٢٥</span><span class="save">توفير ٢٥</span></div>
-        <button class="wa pcard-cta" data-name="الأطقم الخمسة" data-type="باكدج" data-price="200">اطلبي على واتساب</button>
+        <div class="pcard-foot"><span class="was">٢٢٥</span><span class="save">توفير ٢٥</span></div>
+        <button class="wa pcard-cta" data-name="الأطقم الخمسة" data-type="باكدج" data-price="200">اطلبي ٢٠٠ ج</button>
       </article>
 
     </div>
