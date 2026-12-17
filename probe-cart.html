@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ماما MeMo | منتجات للأطفال</title>
+<meta name="description" content="قصص وكراسات تلوين وأطقم كروت من تأليف أمنيه علم الدين. مطبوعة أو PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#16233f;
+  --gold:#c0912b;
+  --bg:#fbfaf8;
+  --ink:#101418;
+  --muted:#6b6b6b;
+  --hair:#eceae5;
+  --tile:#f4f1eb;
+  --r:16px;
+  --shadow:0 1px 2px rgba(16,20,24,.05);
+  --display:"Amiri","Cairo",serif;
+  --text:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:var(--text);
+  font-size:16px;line-height:1.9;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:var(--s6);
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+
+/* ---------- top ---------- */
+.top{position:sticky;top:0;z-index:20;background:rgba(251,250,248,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.top .in{max-width:820px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand,.hero h1,h2,.premium h2,.premium .price b,.steps li::before,.tot b{font-feature-settings:"rlig" 0}
+.brand{font-family:var(--display);font-weight:700;font-size:1.1rem;text-decoration:none;white-space:nowrap;letter-spacing:0}
+.brand b{color:var(--navy);font-weight:700}
+.nav{display:flex;gap:20px;font-size:.85rem;font-weight:600;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{text-decoration:none;color:var(--muted);white-space:nowrap}
+.nav a:hover{color:var(--ink)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;margin:0;background:var(--navy);overflow:hidden}
+.hero .art{position:relative;height:clamp(360px,54svh,470px);overflow:hidden}
+.hero .art img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.hero .in{position:relative;max-width:820px;margin:0 auto;padding:32px 20px 44px;display:flex;flex-direction:column;align-items:flex-start}
+.hero h1{font-family:var(--display);font-weight:700;color:#fff;font-size:clamp(2rem,8.4vw,3.3rem);line-height:1.8;margin:0 0 18px;letter-spacing:0;text-wrap:balance}
+.hero h1 .g{color:#d9ae52}
+.hero .goldrule{display:block;width:46px;height:2px;background:#d9ae52;border-radius:2px;margin:0 0 16px}
+.hero p{color:rgba(255,255,255,.84);margin:0 0 26px;font-size:1rem;max-width:24em}
+.hero .hero-line{font-size:.78rem;font-weight:600;letter-spacing:.14em;color:rgba(255,255,255,.66);margin:0 0 14px}
+.btn-hero{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;min-height:54px;padding:0 32px;border-radius:12px;background:#fff;color:var(--navy);font-family:var(--text);font-weight:700;font-size:1rem;text-decoration:none;border:0;cursor:pointer;transition:opacity .15s ease}
+.btn-hero:active{opacity:.85}
+
+/* ---------- sections ---------- */
+section{padding-top:var(--s7)}
+.eyebrow{font-family:var(--text);font-size:.78rem;font-weight:600;color:var(--gold);margin:0 0 var(--s1);letter-spacing:.02em}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(1.95rem,7.4vw,2.85rem);margin:0 0 var(--s2);line-height:1.5;letter-spacing:0}
+.lead{color:var(--muted);font-size:.95rem;margin:0 0 var(--s4);max-width:30em}
+.note{color:var(--muted);font-size:.8rem;margin:var(--s3) 0 0}
+
+/* ---------- products ---------- */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s5) var(--s2)}
+.item .shot{aspect-ratio:3/4;border-radius:var(--r);overflow:hidden;background:var(--tile)}
+.item .shot img{width:100%;height:100%;object-fit:cover}
+.shot.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px;text-align:center}
+.shot.empty span{font-size:.84rem;font-weight:600;line-height:1.5;color:#5d5851}
+.shot.empty small{font-size:.68rem;font-weight:600;color:var(--gold);letter-spacing:.04em}
+.item h3{font-family:var(--text);font-size:1rem;font-weight:700;margin:var(--s2) 0 2px;line-height:1.5}
+.spec{font-size:.8rem;color:var(--muted);margin:0;line-height:1.7}
+.by{font-size:.78rem;color:#8d8577;margin:2px 0 0}
+.flag{display:inline-block;font-size:.74rem;font-weight:600;color:var(--gold);margin-bottom:6px}
+.prices{display:flex;gap:14px;align-items:baseline;margin-top:var(--s1);flex-wrap:wrap}
+.prices .p{display:inline-flex;align-items:baseline;gap:6px;font-weight:700;font-size:1.05rem;color:var(--navy)}
+.prices .p small{font-weight:500;font-size:.74rem;color:var(--muted)}
+.buy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.buy button{display:flex;align-items:center;justify-content:center;min-width:0;min-height:44px;padding:0 4px;border:0;border-radius:10px;background:var(--navy);color:#fff;font-family:var(--text);font-weight:700;font-size:.76rem;line-height:1.2;cursor:pointer;text-align:center}
+.buy button.alt{background:#fff;color:var(--navy);border:1px solid #cfc8bb}
+.buy button.solo{grid-column:1/-1}
+.buy button:active{opacity:.88}
+
+/* ---------- premium ---------- */
+.premium{background:var(--navy);color:#fff;margin-top:var(--s6);padding-top:var(--s6);padding-bottom:var(--s6)}
+.premium .in{max-width:820px;margin:0 auto;padding:0 20px;display:grid;gap:var(--s3)}
+.premium .chip{justify-self:start;display:inline-flex;align-items:center;font-size:.72rem;font-weight:600;letter-spacing:.1em;color:#d9ae52;border:1px solid rgba(217,174,82,.45);border-radius:999px;padding:4px 14px}
+.premium h2{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,7.2vw,2.7rem);line-height:1.5;margin:10px 0 0;color:#fff}
+.premium .goldrule{display:block;width:46px;height:2px;background:#d9ae52;border-radius:2px;margin:12px 0 14px}
+.premium .lead{color:rgba(255,255,255,.78);font-size:.95rem;margin:0;max-width:24em;line-height:1.9}
+.premium .cover{margin:var(--s2) auto 0;width:min(78%,300px);border-radius:14px;overflow:hidden;border:1px solid rgba(217,174,82,.35);box-shadow:0 22px 50px rgba(0,0,0,.45)}
+.premium .cover img{width:100%;height:auto}
+.premium .strip{display:flex;gap:12px;margin:0;justify-content:flex-end;align-items:flex-start}
+.premium .strip img{height:clamp(230px,62vw,420px);width:auto;max-width:48%;border-radius:8px;box-shadow:0 10px 24px rgba(0,0,0,.35);background:#fff}
+.premium .price{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin:0 0 var(--s2)}
+.premium .price .p{display:inline-flex;align-items:baseline;gap:8px;font-size:.95rem;color:rgba(255,255,255,.85)}
+.premium .price b{font-family:var(--display);font-size:1.5rem;font-weight:700;color:#fff}
+.premium .price .pdf,.premium .price .pdf b{color:#d9ae52}
+.premium-cta{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 36px;border-radius:12px;background:#d9ae52;color:#16233f;font-family:var(--text);font-weight:700;font-size:1rem;text-decoration:none;transition:opacity .15s ease}
+.premium-cta:active{opacity:.88}
+.premium .acts{display:flex;gap:10px;flex-wrap:nowrap;min-width:0}
+.premium .acts .premium-cta{flex:1 1 0;min-width:0;min-height:52px;padding:0 6px;font-size:.88rem}
+@media (min-width:640px){
+  .premium .in{grid-template-columns:1fr 300px;grid-template-areas:"copy cover" "strip cover" "act cover";column-gap:var(--s5);row-gap:var(--s3);align-items:start}
+  .premium .copy{grid-area:copy}
+  .premium .cover{grid-area:cover;margin:0;width:100%}
+  .premium .strip{grid-area:strip}
+  .premium .act{grid-area:act}
+}
+
+/* ---------- inside the book ---------- */
+#inside{max-width:820px;margin:0 auto;padding-inline:20px}
+.inside-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 var(--s3)}
+.inside-grid img{width:100%;aspect-ratio:0.72;object-fit:cover;border-radius:10px;background:#fff;border:1px solid var(--hair)}
+.spec{list-style:none;margin:0 0 var(--s3);padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.spec li{background:var(--tile);border-radius:10px;padding:10px 12px;font-size:.85rem;font-weight:600;color:var(--navy);text-align:center}
+.markcard{display:flex;align-items:center;justify-content:center;gap:16px;padding:14px 18px;border:1px solid #e8e0cd;border-radius:12px;background:#fdfaf2;max-width:420px}
+.markcard img{width:84px;border-radius:6px;flex:none}
+.markcard h3{font-family:var(--text);font-size:.98rem;font-weight:700;margin:5px 0 2px;color:var(--navy)}
+.markcard p{margin:0;font-size:.82rem;color:var(--muted)}
+.markchip{display:inline-flex;font-size:.66rem;font-weight:600;letter-spacing:.12em;color:#fff;background:var(--gold);border-radius:999px;padding:2px 10px}
+@media (min-width:640px){
+  .inside-grid{grid-template-columns:repeat(4,1fr);gap:12px}
+  .spec{grid-template-columns:repeat(4,1fr)}
+  .markcard img{width:96px}
+}
+
+/* ---------- packages ---------- */
+.pkg-band{margin:0 0 var(--s5)}
+.pkg-band img{width:100%;height:auto}
+.pkg{padding-top:var(--s4);margin-top:var(--s4);border-top:1px solid var(--hair)}
+.pkg:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.pkg h3{margin:0 0 2px;font-size:1.12rem;font-weight:700;font-family:var(--text)}
+.pkg .en{font-size:.68rem;color:#a8a29a;font-weight:600;letter-spacing:.16em;margin:0 0 var(--s1)}
+.pkg ul{margin:0;padding-inline-start:18px;color:var(--muted);font-size:.9rem;line-height:1.95}
+.pkg .foot{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:12px}
+.pkg .price{font-weight:700;font-size:1.25rem;color:var(--navy)}
+.pkg .price small{font-size:.74rem;font-weight:500;color:var(--muted);margin-inline-end:4px}
+.was{color:#b3a894;text-decoration:line-through;font-size:.85rem;font-weight:500}
+.save{font-size:.78rem;font-weight:600;color:#2f7d4f}
+.pkg .note{color:var(--muted);font-size:.8rem;margin:6px 0 0}
+.launch{font-size:.84rem;color:var(--muted);margin:0 0 var(--s5);line-height:1.85}
+.pgrid{display:grid;grid-template-columns:1fr;gap:var(--s2);margin-bottom:var(--s3)}
+#packages{background:var(--navy);box-shadow:0 0 0 100vmax var(--navy);clip-path:inset(0 -100vmax);margin-top:var(--s6);padding-top:var(--s6);padding-bottom:var(--s6)}
+#packages .eyebrow{color:#d9ae52}
+#packages h2{color:#fff}
+#packages .note{color:rgba(255,255,255,.6)}
+.pcard{background:#fff;border:1px solid var(--hair);border-radius:14px;padding:12px;display:flex;flex-direction:column}
+.pcard-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pcard-shots img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;background:var(--tile)}
+.pcard-shots.solo{grid-template-columns:1fr}
+.pcard-pkg{width:100%;display:block;border-radius:10px;background:var(--bg);aspect-ratio:2.2/1;object-fit:cover;object-position:50% 50%}
+.item .shot.back{width:62%;margin:10px auto 0;border-radius:10px}
+.pcard-shots .ph{aspect-ratio:2.33/1;border-radius:6px;background:var(--tile);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:6px}
+.pcard-shots .ph span{font-size:.72rem;font-weight:600;color:#5d5851;line-height:1.4}
+.pcard-shots .ph small{font-size:.6rem;font-weight:600;color:var(--gold);letter-spacing:.04em}
+.pcard h3{font-family:var(--text);font-size:1rem;font-weight:700;margin:14px 0 2px;line-height:1.5}
+.pcard-sub{font-size:.78rem;color:var(--muted);margin:0}
+.pcard-foot{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:8px 0 14px}
+.pprice{display:inline-flex;align-items:baseline;gap:5px;font-weight:700;font-size:1.15rem;color:var(--navy)}
+.pprice small{font-size:.72rem;font-weight:500;color:var(--muted)}
+.pcard-cta{margin-top:auto;width:100%;min-height:46px;border:0;background:var(--navy);border-radius:10px;font-family:var(--text);font-weight:700;font-size:.84rem;color:#fff;cursor:pointer}
+.pcard-cta:active{opacity:.88}
+
+/* ---------- steps ---------- */
+.steps{counter-reset:s;display:grid;gap:var(--s3);margin:0;padding:0;list-style:none;max-width:34em}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:8px;font-size:.95rem;color:var(--ink);line-height:1.8}
+.steps li::before{content:counter(s);font-family:var(--display);font-weight:700;font-size:1.3rem;line-height:1.2;color:#cfc7b7}
+.ctaband{padding-top:var(--s5);padding-bottom:0}
+.ctaband + section{padding-top:var(--s6)}
+.btn-order{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;border-radius:14px;background:var(--navy);color:#fff;font-family:var(--text);font-weight:700;font-size:1.08rem;text-decoration:none;letter-spacing:0;box-shadow:0 10px 22px rgba(16,20,24,.14)}
+.btn-order:active{opacity:.9}
+
+/* ---------- form ---------- */
+.form{max-width:560px}
+.pick-row{display:grid;grid-template-columns:88px 1fr;gap:var(--s2);align-items:start;padding-bottom:var(--s3);border-bottom:1px solid var(--hair);margin-bottom:var(--s4)}
+.pick-row .shot{aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--tile)}
+.pick-row .shot img{width:100%;height:100%;object-fit:cover}
+.pick-row h4{margin:0 0 6px;font-size:1rem;font-weight:700;line-height:1.5}
+.badge{font-size:.72rem;font-weight:600;color:#6d5b4a;background:var(--tile);border-radius:6px;padding:2px 8px}
+.unit{display:flex;align-items:baseline;gap:8px;margin:10px 0 12px}
+.unit .k{font-size:.76rem;font-weight:500;color:var(--muted)}
+.unit .v{font-weight:700;color:var(--navy);font-size:1rem}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--hair);border-radius:10px;overflow:hidden;background:#fff}
+.qty button{width:44px;height:42px;border:0;background:#fff;font-size:1.2rem;font-weight:600;color:var(--ink);cursor:pointer;font-family:inherit;line-height:1}
+.qty button:active{background:#f4f1eb}
+.qty span{min-width:40px;text-align:center;font-weight:700;font-size:.95rem}
+.cart{display:grid;gap:10px;margin:0 0 var(--s2)}
+.cart.flash{animation:cflash .9s ease}
+@keyframes cflash{0%{box-shadow:0 0 0 0 rgba(192,145,43,.55)}100%{box-shadow:0 0 0 12px rgba(192,145,43,0)}}
+.crow{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:10px;border:1px solid var(--hair);border-radius:14px;background:#fff}
+.crow .th{width:52px;height:52px;border-radius:10px;overflow:hidden;background:var(--tile);flex:none}
+.crow .th img{width:100%;height:100%;object-fit:cover}
+.crow .th.empty{display:flex;align-items:center;justify-content:center;text-align:center;font-size:.56rem;line-height:1.35;font-weight:600;color:#5d5851;padding:3px}
+.crow h4{margin:0;font-size:.9rem;font-weight:700;line-height:1.45}
+.crow .meta{color:var(--muted);font-size:.76rem;margin-top:3px}
+.crow .side{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.crow .qty button{width:32px;height:32px;font-size:1.05rem}
+.crow .qty span{min-width:26px;font-size:.85rem}
+.crow .del{background:none;border:0;color:#b3261e;font-size:.72rem;font-weight:600;cursor:pointer;padding:0;font-family:inherit;text-decoration:underline}
+.cart-empty{color:var(--muted);font-size:.85rem;margin:0 0 var(--s2);line-height:1.8}
+
+.field{margin-bottom:var(--s3)}
+.field label{display:block;font-weight:600;font-size:.86rem;margin-bottom:8px}
+.field .hint{font-weight:400;color:var(--muted);font-size:.76rem}
+input,select,textarea{
+  width:100%;font-family:inherit;font-size:1rem;color:var(--ink);
+  background:#fff;border:1px solid var(--hair);border-radius:10px;
+  padding:13px 14px;min-height:52px;line-height:1.5;
+}
+input::placeholder,textarea::placeholder{color:#aaa49b}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(22,35,63,.07)}
+textarea{min-height:88px;resize:vertical}
+.step-h{font-family:var(--text);font-size:.78rem;font-weight:600;color:var(--muted);margin:var(--s5) 0 var(--s3)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:var(--s3) 0;border-top:1px solid var(--hair);margin-top:var(--s1)}
+.tot span{font-size:.9rem;font-weight:600;color:var(--muted)}
+.tot b{font-family:var(--display);font-size:1.35rem;font-weight:700;color:var(--navy);line-height:1.3}
+#sendWa{margin-top:8px;min-height:56px;width:100%;font-size:1rem;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:12px;background:var(--navy);color:#fff;font-family:var(--text);font-weight:700;border:0;cursor:pointer;transition:opacity .15s ease}
+#sendWa:active{opacity:.86}
+#sendWa svg{width:20px;height:20px;flex:0 0 auto}
+.pay{margin:var(--s3) 0 0;display:grid;gap:4px}
+.pay div{font-size:.86rem;color:var(--ink)}
+.pay span{font-weight:600;color:var(--muted);margin-inline-end:8px}
+.form-note{color:var(--muted);font-size:.76rem;margin:12px 0 0;line-height:1.8}
+.err{color:#b3261e;font-size:.78rem;font-weight:600;margin-top:7px;display:none}
+.err.show{display:block}
+
+/* ---------- faq ---------- */
+.faq details{border-top:1px solid var(--hair);padding:var(--s2) 0}
+.faq details:first-of-type{border-top:0;padding-top:0}
+.faq summary{font-weight:600;cursor:pointer;font-size:.95rem;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:left;font-weight:600;color:var(--muted)}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--muted);font-size:.9rem;margin:10px 0 0}
+
+footer{color:var(--muted);font-size:.78rem;padding:var(--s5) 0 112px;margin-top:var(--s7);border-top:1px solid var(--hair);line-height:2}
+
+/* ---------- fab ---------- */
+.fab{position:fixed;inset-inline-start:16px;bottom:16px;z-index:30;display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;font-size:.85rem;padding:12px 18px;border-radius:12px;box-shadow:0 10px 24px rgba(16,20,24,.18);transition:opacity .2s ease}
+.fab svg{width:19px;height:19px}
+
+/* ---------- motion ---------- */
+.reveal{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+@media (min-width:640px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:var(--s6) var(--s3)}
+  .pgrid{grid-template-columns:repeat(3,1fr);gap:var(--s2)}
+  .grid.single{grid-template-columns:1fr;justify-items:center}
+  .grid.single .item{width:min(100%,420px)}
+  .hero .art{max-width:520px;margin:0 auto;height:620px}
+  .hero .art img{object-position:50% 50%}
+  .hero .in{max-width:600px;align-items:center;text-align:center;padding:40px 20px 56px}
+  .hero p{max-width:26em}
+  .form{max-width:100%}
+}
+</style>
+<style>.reveal{opacity:1!important;transform:none!important;transition:none!important}</style></head>
+<body>
+
+<div class="top">
+  <div class="in">
+    <a class="brand" href="#top">ماما <b>MeMo</b></a>
+    <nav class="nav">
+      <a href="#stories">القصص</a>
+      <a href="#premium">للكبار</a>
+      <a href="#packages">الباكدجات</a>
+      <a href="#order-form">اطلبي</a>
+    </nav>
+  </div>
+</div>
+
+<div id="top">
+
+  <header class="hero">
+    <div class="art"><img src="hero-book.jpg" alt="مجموعة قصص ماما MeMo"></div>
+    <div class="in">
+      <p class="hero-line">منتجات للأطفال</p>
+      <span class="goldrule"></span>
+      <h1>نبني عقلا يفكر، وخيالا يبدع، <span class="g">وطفولة تعاش.</span></h1>
+      <a class="btn-hero" href="#stories">تصفحي المنتجات</a>
+    </div>
+  </header>
+
+  <div class="wrap">
+
+  <section id="stories" class="reveal">
+    <p class="eyebrow">القصص</p>
+    <h2>خمس حكايات قبل النوم</h2>
+    <div class="grid">
+
+      <article class="item">
+        <div class="shot"><img src="cover-mahbouba.jpg" alt="غلاف محبوبة في الأرض المقلوبة"></div>
+        <h3>محبوبة في الأرض المقلوبة</h3>
+        <p class="spec">١٤ صفحة · A4</p>
+        <div class="buy">
+          <button class="wa" data-name="محبوبة في الأرض المقلوبة" data-type="مطبوع" data-price="95">اطلبي مطبوع 95 LE</button>
+          <button class="wa alt" data-name="محبوبة في الأرض المقلوبة" data-type="PDF" data-price="55">اطلبي PDF 55 LE</button>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="shot"><img src="cover-teta-nona.jpg" alt="غلاف تيتا نونا والباراشوت"></div>
+        <h3>تيتا نونا والباراشوت</h3>
+        <p class="spec">١٤ صفحة · A4</p>
+        <div class="buy">
+          <button class="wa" data-name="تيتا نونا والباراشوت" data-type="مطبوع" data-price="95">اطلبي مطبوع 95 LE</button>
+          <button class="wa alt" data-name="تيتا نونا والباراشوت" data-type="PDF" data-price="55">اطلبي PDF 55 LE</button>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="shot"><img src="cover-ba3d-elsa3a.jpg" alt="غلاف بعد الساعة ١٢"></div>
+        <h3>بعد الساعة ١٢</h3>
+        <p class="spec">١١ صفحة · A4</p>
+        <div class="buy">
+          <button class="wa" data-name="بعد الساعة ١٢" data-type="مطبوع" data-price="95">اطلبي مطبوع 95 LE</button>
+          <button class="wa alt" data-name="بعد الساعة ١٢" data-type="PDF" data-price="55">اطلبي PDF 55 LE</button>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="shot"><img src="cover-roza.jpg" alt="غلاف روزا روزا"></div>
+        <h3>روزا روزا</h3>
+        <p class="spec">١٦ صفحة · A4</p>
+        <div class="buy">
+          <button class="wa" data-name="روزا روزا" data-type="مطبوع" data-price="95">اطلبي مطبوع 95 LE</button>
+          <button class="wa alt" data-name="روزا روزا" data-type="PDF" data-price="55">اطلبي PDF 55 LE</button>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="shot"><img src="cover-nour-farfour.jpg" alt="غلاف نور وفرفور في وادي الغيوم"></div>
+        <h3>نور وفرفور في وادي الغيوم</h3>
+        <p class="spec">قصة · A4</p>
+        <div class="buy">
+          <button class="wa" data-name="نور وفرفور في وادي الغيوم" data-type="مطبوع" data-price="130">اطلبي مطبوع 130 LE</button>
+          <button class="wa alt" data-name="نور وفرفور في وادي الغيوم" data-type="PDF" data-price="55">اطلبي PDF 55 LE</button>
+        </div>
+      </article>
+
+    </div>
+    <p class="note">سعر الإطلاق لأول ٢٠ نسخة من كل قصة.</p>
+  </section>
+
+  <section id="coloring" class="reveal">
+    <p class="eyebrow">التلوين</p>
+    <h2>كراسة كتاكيتو</h2>
+    <div class="grid single">
+      <article class="item">
+        <div class="shot"><img src="cover-ktakito-coloring.jpg" alt="غلاف كراسة تلوين كتاكيتو"></div>
+        <div class="shot back"><img src="cover-ktakito-back.jpg" alt="ظهر كراسة تلوين كتاكيتو"></div>
+        <h3>كراسة تلوين كتاكيتو</h3>
+        <p class="spec">٢٥ صفحة · من سنة إلى سنتين</p>
+        <div class="buy">
+          <button class="wa" data-name="كراسة تلوين كتاكيتو" data-type="مطبوع" data-price="70">اطلبي مطبوع 70 LE</button>
+          <button class="wa alt" data-name="كراسة تلوين كتاكيتو" data-type="PDF" data-price="45">اطلبي PDF 45 LE</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="cards" class="reveal">
+    <p class="eyebrow">الكروت والألوان</p>
+    <h2>كوتي كوتي</h2>
+    <div class="grid">
+      <article class="item">
+        <div class="shot"><img src="cover-koti-koti.jpg" alt="غلاف طقم كوتي كوتي"></div>
+        <h3>طقم كوتي كوتي</h3>
+        <p class="spec">٨ كروت وغلاف · A6</p>
+        <div class="buy">
+          <button class="wa solo" data-name="طقم كوتي كوتي" data-type="طقم كروت" data-price="45">اطلبي 45 LE</button>
+        </div>
+      </article>
+      <article class="item">
+        <div class="shot"><img src="crayons.jpg" alt="أقلام شمع ملوّنة بألوانها"></div>
+        <h3>ألوان شمع جامبو</h3>
+        <p class="spec">١٢ لونًا</p>
+        <div class="buy">
+          <button class="wa solo" data-name="ألوان شمع جامبو ١٢ لون" data-type="علبة ألوان" data-price="60">اطلبي 60 LE</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</div>
+
+  <section id="premium" class="reveal premium">
+    <div class="in">
+      <div class="copy">
+        <span class="chip">جديد</span>
+        <h2>كراسة تلوين للكبار</h2>
+        <span class="goldrule"></span>
+        <p class="lead">٢٢ لوحة خطوط، مقاس A4. ساعة هدوء ولون، من غير شاشة.</p>
+      </div>
+      <div class="cover"><img src="premium-cover.jpg" alt="غلاف كراسة تلوين للكبار"></div>
+      <div class="strip">
+        <img src="premium-i2.jpg" alt="صفحة ورد من الكراسة">
+        <img src="premium-p2.jpg" alt="صفحة قبة الصخرة من الكراسة">
+      </div>
+      <div class="act">
+        <div class="acts">
+          <a class="premium-cta" href="#order-form" data-preselect="كراسة تلوين للكبار" data-type="مطبوع">اطلبي مطبوع 85 LE</a>
+          <a class="premium-cta" href="#order-form" data-preselect="كراسة تلوين للكبار" data-type="PDF">اطلبي PDF 45 LE</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+
+  <section id="packages" class="reveal">
+    <p class="eyebrow">الباكدجات</p>
+    <h2>حكايات لكل سن</h2>
+    <div class="pgrid">
+
+      <article class="pcard">
+        <img class="pcard-pkg" src="pkg-1.jpg" alt="باكدج الفئة الأولى: روزا روزا وكوتي كوتي وكتاكيتو">
+        <h3>باكدج الفئة الأولى</h3>
+        <button class="wa pcard-cta" data-name="باكدج الفئة الأولى" data-type="باكدج" data-price="210">اطلبي 210 LE</button>
+      </article>
+
+      <article class="pcard">
+        <img class="pcard-pkg" src="pkg-2.jpg" alt="باكدج الحكايات الثلاث: بعد الساعة ١٢ وتيتا نونا ومحبوبة">
+        <h3>باكدج الحكايات الثلاث</h3>
+        <div class="pcard-foot"><span class="was">285 LE</span><span class="save">توفير 35 LE</span></div>
+        <button class="wa pcard-cta" data-name="باكدج الحكايات الثلاث" data-type="باكدج" data-price="250">اطلبي 250 LE</button>
+      </article>
+
+      <article class="pcard">
+        <img class="pcard-pkg" src="pkg-five.jpg" alt="طقم كوتي كوتي">
+        <h3>الأطقم الخمسة</h3>
+        <p class="pcard-sub">خمسة أطقم كروت</p>
+        <div class="pcard-foot"><span class="was">225 LE</span><span class="save">توفير 25 LE</span></div>
+        <button class="wa pcard-cta" data-name="الأطقم الخمسة" data-type="باكدج" data-price="200">اطلبي 200 LE</button>
+      </article>
+
+    </div>
+    <p class="launch">سعر الإطلاق لأول ٢٠ نسخة. بعده يرتفع سعر القصة المطبوعة إلى 110 LE.</p>
+  </section>
+
+  <section class="reveal ctaband">
+    <a class="btn-order" href="#order-form">اطلب الآن</a>
+  </section>
+
+  <section id="order-form" class="reveal">
+    <p class="eyebrow">الأوردر</p>
+    <h2>أرسلي طلبك</h2>
+
+    <form class="form" id="orderForm" novalidate>
+
+      <div class="cart" id="cart" aria-live="polite"></div>
+      <p class="cart-empty" id="cart-empty">السلة فاضية. اضغطي «اطلبي» على أي قصة أو باكدج فوق، أو ضيفي من القايمة تحت.</p>
+      <div class="err" id="e-cart">السلة فاضية، ضيفي صنف الأول.</div>
+
+      <div class="field">
+        <label for="f-add">ضيفي صنف</label>
+        <select id="f-add" name="product"><option value="">اختاري صنف…</option></select>
+      </div>
+
+      <h3 class="step-h">بيانات التوصيل</h3>
+
+      <div class="field">
+        <label for="f-name">الاسم بالكامل <span class="hint">(مطلوب)</span></label>
+        <input id="f-name" name="name" type="text" autocomplete="name" placeholder="الاسم بالكامل">
+        <div class="err" id="e-name">اكتبي الاسم من فضلك</div>
+      </div>
+
+      <div class="field">
+        <label for="f-phone">رقم الموبايل <span class="hint">(مطلوب)</span></label>
+        <input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right">
+        <div class="err" id="e-phone">اكتبي رقم موبايل مصري صحيح، مثل 01012345678</div>
+      </div>
+
+      <div class="field">
+        <label for="f-gov">المحافظة <span class="hint" id="h-gov">(مطلوبة للتوصيل)</span></label>
+        <select id="f-gov" name="gov">
+          <option value="">اختاري المحافظة</option>
+        </select>
+        <div class="err" id="e-gov">اختاري المحافظة من فضلك</div>
+      </div>
+
+      <div class="field">
+        <label for="f-addr">العنوان بالتفصيل <span class="hint" id="h-addr">(مطلوب للتوصيل)</span></label>
+        <input id="f-addr" name="addr" type="text" autocomplete="street-address" placeholder="الشارع، رقم العمارة، علامة مميزة">
+        <div class="err" id="e-addr">اكتبي العنوان من فضلك</div>
+      </div>
+
+      <div class="field">
+        <label for="f-notes">ملاحظات <span class="hint">(اختياري)</span></label>
+        <textarea id="f-notes" name="notes" placeholder="اسم الطفل إن أردت، أو أي تفاصيل"></textarea>
+      </div>
+
+      <div class="tot"><span>الإجمالي</span><b id="s-tot">0 LE</b></div>
+
+      <button type="submit" id="sendWa">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.6.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.5-.4-.5-.6-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 1.9 3 4.7 4.1 2.3.9 2.8.8 3.3.7.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.2-.2-.5-.3z"/><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+        أرسلي الأوردر على واتساب
+      </button>
+
+      <div class="pay">
+        <div><span>الدفع</span>فودافون كاش أو إنستاباي</div>
+        <div><span>الشحن</span>خلال أسبوع لكل المحافظات</div>
+      </div>
+      <p class="form-note">بالضغط على الزر يفتح واتساب برسالة فيها طلبك.</p>
+    </form>
+  </section>
+
+  <section id="faq" class="reveal">
+    <p class="eyebrow">أسئلة</p>
+    <h2>قبل ما تطلبي</h2>
+    <div class="faq">
+      <details><summary>النسخة المطبوعة أم PDF</summary><p>المطبوعة تصلك بالشحن. وPDF يصلك على واتساب، وتطبعينه في أي مكتبة.</p></details>
+      <details><summary>هل الكتب تحمل اسم طفلي</summary><p>الكتب الحالية بأسماء ثابتة.</p></details>
+    </div>
+  </section>
+
+  <footer>الأسعار بالجنيه المصري · ديسمبر ٢٠٢٦</footer>
+
+  </div>
+</div>
+
+<a class="fab" href="https://wa.me/201068084016" aria-label="اطلبي على واتساب">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.6.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.5-.4-.5-.6-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 1.9 3 4.7 4.1 2.3.9 2.8.8 3.3.7.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.2-.2-.5-.3z"/><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+  واتساب
+</a>
+
+<script>
+(function(){
+  var WA = "201068084016";
+  var GOVS = ["القاهرة","الجيزة","الإسكندرية","الدقهلية","الشرقية","المنوفية","القليوبية","البحيرة","الغربية","كفر الشيخ","دمياط","بورسعيد","الإسماعيلية","السويس","شمال سيناء","جنوب سيناء","الفيوم","بني سويف","المنيا","أسيوط","سوهاج","قنا","الأقصر","أسوان","البحر الأحمر","الوادي الجديد","مطروح"];
+
+  var PRODUCTS = [
+    {n:"باكدج الفئة الأولى", t:"باكدج", p:210, img:""},
+    {n:"باكدج الحكايات الثلاث", t:"باكدج", p:250, img:""},
+    {n:"الأطقم الخمسة", t:"باكدج", p:200, img:""},
+    {n:"محبوبة في الأرض المقلوبة", t:"مطبوع", p:95, img:"cover-mahbouba.jpg"},
+    {n:"محبوبة في الأرض المقلوبة", t:"PDF", p:55, img:"cover-mahbouba.jpg"},
+    {n:"تيتا نونا والباراشوت", t:"مطبوع", p:95, img:"cover-teta-nona.jpg"},
+    {n:"تيتا نونا والباراشوت", t:"PDF", p:55, img:"cover-teta-nona.jpg"},
+    {n:"بعد الساعة ١٢", t:"مطبوع", p:95, img:"cover-ba3d-elsa3a.jpg"},
+    {n:"بعد الساعة ١٢", t:"PDF", p:55, img:"cover-ba3d-elsa3a.jpg"},
+    {n:"روزا روزا", t:"مطبوع", p:95, img:"cover-roza.jpg"},
+    {n:"روزا روزا", t:"PDF", p:55, img:"cover-roza.jpg"},
+    {n:"نور وفرفور في وادي الغيوم", t:"مطبوع", p:130, img:"cover-nour-farfour.jpg"},
+    {n:"نور وفرفور في وادي الغيوم", t:"PDF", p:55, img:"cover-nour-farfour.jpg"},
+    {n:"كراسة تلوين كتاكيتو", t:"مطبوع", p:70, img:"cover-ktakito-coloring.jpg"},
+    {n:"كراسة تلوين كتاكيتو", t:"PDF", p:45, img:"cover-ktakito-coloring.jpg"},
+    {n:"طقم كوتي كوتي", t:"طقم كروت", p:45, img:"cover-koti-koti.jpg"},
+    {n:"ألوان شمع جامبو ١٢ لون", t:"علبة ألوان", p:60, img:""},
+    {n:"كراسة تلوين للكبار", t:"مطبوع", p:85, img:"premium-cover.jpg"},
+    {n:"كراسة تلوين للكبار", t:"PDF", p:45, img:"premium-cover.jpg"}
+  ];
+
+  var addSel = document.getElementById("f-add");
+  PRODUCTS.forEach(function(p,i){
+    var o=document.createElement("option");
+    o.value=String(i);
+    o.textContent=p.n+" — "+p.t+" — "+p.p+" LE";
+    addSel.appendChild(o);
+  });
+
+  var gov = document.getElementById("f-gov");
+  GOVS.forEach(function(g){
+    var o=document.createElement("option");
+    o.value=g; o.textContent=g;
+    gov.appendChild(o);
+  });
+
+  var cartEl = document.getElementById("cart");
+  var cartEmpty = document.getElementById("cart-empty");
+  var eCart = document.getElementById("e-cart");
+  var sTot = document.getElementById("s-tot");
+  var addrEl = document.getElementById("f-addr");
+  var hGov = document.getElementById("h-gov");
+  var hAddr = document.getElementById("h-addr");
+
+  var cart = [];
+
+  function ar(n){ try { return Number(n).toLocaleString("ar-EG"); } catch(e){ return String(n); } }
+  function findIndex(n,t){
+    for(var i=0;i<PRODUCTS.length;i++){ if(PRODUCTS[i].n===n && PRODUCTS[i].t===t){ return i; } }
+    return -1;
+  }
+  function cartPrinted(){
+    return cart.some(function(it){ return PRODUCTS[it.i].t !== "PDF"; });
+  }
+  function cartTotal(){
+    return cart.reduce(function(sum,it){ return sum + PRODUCTS[it.i].p*it.q; }, 0);
+  }
+
+  function addItem(i){
+    if(i<0 || !PRODUCTS[i]){ return; }
+    var found=false;
+    for(var k=0;k<cart.length;k++){
+      if(cart[k].i===i){ if(cart[k].q<20){ cart[k].q++; } found=true; break; }
+    }
+    if(!found){ cart.push({i:i, q:1}); }
+    eCart.classList.remove("show");
+    renderCart();
+  }
+  function setQty(pos,d){
+    var it=cart[pos]; if(!it){ return; }
+    it.q=Math.max(1, Math.min(20, it.q+d));
+    renderCart();
+  }
+  function removeItem(pos){
+    cart.splice(pos,1);
+    renderCart();
+  }
+
+  function cartRow(it,pos){
+    var p=PRODUCTS[it.i];
+    var row=document.createElement("div");
+    row.className="crow";
+
+    var th=document.createElement("div");
+    if(p.img){
+      th.className="th";
+      var im=document.createElement("img");
+      im.src=p.img; im.alt=""; th.appendChild(im);
+    } else {
+      th.className="th empty";
+      th.textContent=p.n;
+    }
+
+    var mid=document.createElement("div");
+    var h=document.createElement("h4"); h.textContent=p.n;
+    var meta=document.createElement("div"); meta.className="meta";
+    meta.textContent=p.t+" · "+p.p+" LE";
+    mid.appendChild(h); mid.appendChild(meta);
+
+    var side=document.createElement("div"); side.className="side";
+    var q=document.createElement("div"); q.className="qty";
+    var minus=document.createElement("button"); minus.type="button"; minus.textContent="−";
+    minus.setAttribute("aria-label","أنقص الكمية");
+    minus.addEventListener("click", function(){ setQty(pos,-1); });
+    var val=document.createElement("span"); val.textContent=ar(it.q);
+    var plus=document.createElement("button"); plus.type="button"; plus.textContent="+";
+    plus.setAttribute("aria-label","زود الكمية");
+    plus.addEventListener("click", function(){ setQty(pos,1); });
+    q.appendChild(minus); q.appendChild(val); q.appendChild(plus);
+
+    var del=document.createElement("button");
+    del.type="button"; del.className="del"; del.textContent="شيل";
+    del.addEventListener("click", function(){ removeItem(pos); });
+
+    side.appendChild(q); side.appendChild(del);
+    row.appendChild(th); row.appendChild(mid); row.appendChild(side);
+    return row;
+  }
+
+  function renderCart(){
+    cartEl.innerHTML="";
+    cartEmpty.style.display = cart.length ? "none" : "";
+    cart.forEach(function(it,pos){ cartEl.appendChild(cartRow(it,pos)); });
+    sTot.textContent = cartTotal()+" LE";
+    var need = cartPrinted();
+    hGov.textContent = need ? "(مطلوبة للتوصيل)" : "(اختيارية للنسخة الرقمية)";
+    hAddr.textContent = need ? "(مطلوب للتوصيل)" : "(اختياري للنسخة الرقمية)";
+  }
+
+  function goToCart(){
+    var sec=document.getElementById("order-form");
+    if(sec && sec.scrollIntoView){ sec.scrollIntoView({behavior:"smooth", block:"start"}); }
+    cartEl.classList.remove("flash");
+    void cartEl.offsetWidth;
+    cartEl.classList.add("flash");
+  }
+
+  addSel.addEventListener("change", function(){
+    if(addSel.value===""){ return; }
+    var i=Number(addSel.value);
+    addSel.value="";
+    addItem(i);
+  });
+
+  renderCart();
+
+  document.querySelectorAll(".wa").forEach(function(b){
+    b.addEventListener("click", function(ev){
+      ev.preventDefault();
+      addItem(findIndex(b.getAttribute("data-name"), b.getAttribute("data-type")));
+      goToCart();
+    });
+  });
+
+  document.querySelectorAll("[data-preselect]").forEach(function(el){
+    el.addEventListener("click", function(ev){
+      ev.preventDefault();
+      addItem(findIndex(el.getAttribute("data-preselect"), el.getAttribute("data-type")||""));
+      goToCart();
+    });
+  });
+
+  var form=document.getElementById("orderForm");
+  var nameEl=document.getElementById("f-name");
+  var phoneEl=document.getElementById("f-phone");
+  var notesEl=document.getElementById("f-notes");
+  var eName=document.getElementById("e-name");
+  var ePhone=document.getElementById("e-phone");
+  var eGov=document.getElementById("e-gov");
+  var eAddr=document.getElementById("e-addr");
+
+  function validPhone(v){ v=(v||"").replace(/[^0-9]/g,""); return /^01[0125][0-9]{8}$/.test(v); }
+  function mark(el, err, bad){ if(bad){ err.classList.add("show"); el.style.borderColor="#b3261e"; } else { err.classList.remove("show"); el.style.borderColor=""; } return !bad; }
+
+  var fab=document.querySelector(".fab");
+  if(fab && "IntersectionObserver" in window){
+    new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        fab.style.opacity = e.isIntersecting ? "0" : "1";
+        fab.style.pointerEvents = e.isIntersecting ? "none" : "auto";
+      });
+    },{threshold:0.12}).observe(document.getElementById("order-form"));
+  }
+
+  var revs=document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    },{threshold:0.05, rootMargin:"0px 0px -40px 0px"});
+    revs.forEach(function(el){ io.observe(el); });
+  } else {
+    revs.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var need = cartPrinted(), ok = true;
+    if(!cart.length){ eCart.classList.add("show"); ok = false; } else { eCart.classList.remove("show"); }
+    ok = mark(nameEl, eName, !nameEl.value.trim()) && ok;
+    ok = mark(phoneEl, ePhone, !validPhone(phoneEl.value)) && ok;
+    if(need){
+      ok = mark(gov, eGov, !gov.value) && ok;
+      ok = mark(addrEl, eAddr, !addrEl.value.trim()) && ok;
+    } else {
+      mark(gov, eGov, false); mark(addrEl, eAddr, false);
+    }
+    if(!ok){ return; }
+
+    var phone = phoneEl.value.replace(/[^0-9]/g,"");
+    var lines = [
+      "أوردر جديد من موقع ماما MeMo",
+      "الاسم: "+nameEl.value.trim(),
+      "الموبايل: "+phone
+    ];
+    if(gov.value){ lines.push("المحافظة: "+gov.value); }
+    if(addrEl.value.trim()){ lines.push("العنوان: "+addrEl.value.trim()); }
+    lines.push("الطلب:");
+    cart.forEach(function(it){
+      var p=PRODUCTS[it.i];
+      lines.push("• "+p.n+" ("+p.t+") × "+it.q+" = "+(p.p*it.q)+" LE");
+    });
+    lines.push("الإجمالي: "+cartTotal()+" LE");
+    if(notesEl.value.trim()){ lines.push("ملاحظات: "+notesEl.value.trim()); }
+
+    window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(lines.join("\n")),"_blank");
+  });
+})();
+</script>
+<script>
+window.__wa=null; window.open=function(u){ window.__wa=u; return null; };
+Element.prototype.scrollIntoView=function(){};
+window.addEventListener('load', function(){ setTimeout(function(){
+  function click(name,type){ var bs=document.querySelectorAll('.wa'); for(var i=0;i<bs.length;i++){ if(bs[i].getAttribute('data-name')===name && bs[i].getAttribute('data-type')===type){ bs[i].click(); return true; } } return false; }
+  click('نور وفرفور في وادي الغيوم','مطبوع');
+  click('نور وفرفور في وادي الغيوم','مطبوع');
+  click('روزا روزا','PDF');
+  click('باكدج الحكايات الثلاث','باكدج');
+  document.getElementById('f-name').value='أمنيه علم الدين';
+  document.getElementById('f-phone').value='01012345678';
+  document.getElementById('f-gov').value='الفيوم';
+  document.getElementById('f-addr').value='شارع الحرية، عمارة ٥';
+  document.getElementById('orderForm').dispatchEvent(new Event('submit',{cancelable:true}));
+  var d=document.createElement('div'); d.id='dbg';
+  d.textContent='CARTTOP:'+Math.round(document.getElementById('cart').getBoundingClientRect().top+window.scrollY)+'||TOT:'+document.getElementById('s-tot').textContent+'||WA:'+(window.__wa||'none');
+  document.body.appendChild(d);
+},900);});
+</script>
+</body>
+</html>
