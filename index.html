@@ -192,6 +192,21 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(1.95rem,7.4vw,2.85
 .qty button{width:44px;height:42px;border:0;background:#fff;font-size:1.2rem;font-weight:600;color:var(--ink);cursor:pointer;font-family:inherit;line-height:1}
 .qty button:active{background:#f4f1eb}
 .qty span{min-width:40px;text-align:center;font-weight:700;font-size:.95rem}
+.cart{display:grid;gap:10px;margin:0 0 var(--s2)}
+.cart.flash{animation:cflash .9s ease}
+@keyframes cflash{0%{box-shadow:0 0 0 0 rgba(192,145,43,.55)}100%{box-shadow:0 0 0 12px rgba(192,145,43,0)}}
+.crow{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:10px;border:1px solid var(--hair);border-radius:14px;background:#fff}
+.crow .th{width:52px;height:52px;border-radius:10px;overflow:hidden;background:var(--tile);flex:none}
+.crow .th img{width:100%;height:100%;object-fit:cover}
+.crow .th.empty{display:flex;align-items:center;justify-content:center;text-align:center;font-size:.56rem;line-height:1.35;font-weight:600;color:#5d5851;padding:3px}
+.crow h4{margin:0;font-size:.9rem;font-weight:700;line-height:1.45}
+.crow .meta{color:var(--muted);font-size:.76rem;margin-top:3px}
+.crow .side{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.crow .qty button{width:32px;height:32px;font-size:1.05rem}
+.crow .qty span{min-width:26px;font-size:.85rem}
+.crow .del{background:none;border:0;color:#b3261e;font-size:.72rem;font-weight:600;cursor:pointer;padding:0;font-family:inherit;text-decoration:underline}
+.cart-empty{color:var(--muted);font-size:.85rem;margin:0 0 var(--s2);line-height:1.8}
+
 .field{margin-bottom:var(--s3)}
 .field label{display:block;font-weight:600;font-size:.86rem;margin-bottom:8px}
 .field .hint{font-weight:400;color:var(--muted);font-size:.76rem}
@@ -445,23 +460,13 @@ footer{color:var(--muted);font-size:.78rem;padding:var(--s5) 0 112px;margin-top:
 
     <form class="form" id="orderForm" novalidate>
 
-      <div class="field">
-        <label for="f-product">المنتج</label>
-        <select id="f-product" name="product"></select>
-      </div>
+      <div class="cart" id="cart" aria-live="polite"></div>
+      <p class="cart-empty" id="cart-empty">السلة فاضية. اضغطي «اطلبي» على أي قصة أو باكدج فوق، أو ضيفي من القايمة تحت.</p>
+      <div class="err" id="e-cart">السلة فاضية، ضيفي صنف الأول.</div>
 
-      <div class="pick-row">
-        <div class="shot" id="sum-shot"><img id="sum-img" src="cover-mahbouba.jpg" alt=""></div>
-        <div>
-          <h4 id="sum-name">المنتج</h4>
-          <span class="badge" id="sum-type">باكدج</span>
-          <div class="unit"><span class="k">سعر الوحدة</span><span class="v"><span id="sum-unit">0</span> LE</span></div>
-          <div class="qty" role="group" aria-label="الكمية">
-            <button type="button" id="q-minus" aria-label="أنقص الكمية">−</button>
-            <span id="q-val">١</span>
-            <button type="button" id="q-plus" aria-label="زود الكمية">+</button>
-          </div>
-        </div>
+      <div class="field">
+        <label for="f-add">ضيفي صنف</label>
+        <select id="f-add" name="product"><option value="">اختاري صنف…</option></select>
       </div>
 
       <h3 class="step-h">بيانات التوصيل</h3>
@@ -558,12 +563,12 @@ footer{color:var(--muted);font-size:.78rem;padding:var(--s5) 0 112px;margin-top:
     {n:"كراسة تلوين للكبار", t:"PDF", p:45, img:"premium-cover.jpg"}
   ];
 
-  var sel = document.getElementById("f-product");
+  var addSel = document.getElementById("f-add");
   PRODUCTS.forEach(function(p,i){
     var o=document.createElement("option");
     o.value=String(i);
     o.textContent=p.n+" — "+p.t+" — "+p.p+" LE";
-    sel.appendChild(o);
+    addSel.appendChild(o);
   });
 
   var gov = document.getElementById("f-gov");
@@ -573,69 +578,129 @@ footer{color:var(--muted);font-size:.78rem;padding:var(--s5) 0 112px;margin-top:
     gov.appendChild(o);
   });
 
-  var qty = 1;
-  var qVal = document.getElementById("q-val");
-  var sumShot = document.getElementById("sum-shot");
-  var sumImg = document.getElementById("sum-img");
-  var sumName = document.getElementById("sum-name");
-  var sumType = document.getElementById("sum-type");
-  var sumUnit = document.getElementById("sum-unit");
+  var cartEl = document.getElementById("cart");
+  var cartEmpty = document.getElementById("cart-empty");
+  var eCart = document.getElementById("e-cart");
   var sTot = document.getElementById("s-tot");
   var addrEl = document.getElementById("f-addr");
   var hGov = document.getElementById("h-gov");
   var hAddr = document.getElementById("h-addr");
-  var phBox = null;
+
+  var cart = [];
 
   function ar(n){ try { return Number(n).toLocaleString("ar-EG"); } catch(e){ return String(n); } }
-  function cur(){ return PRODUCTS[Number(sel.value)||0]; }
-  function isPrinted(){ return cur().t !== "PDF"; }
+  function findIndex(n,t){
+    for(var i=0;i<PRODUCTS.length;i++){ if(PRODUCTS[i].n===n && PRODUCTS[i].t===t){ return i; } }
+    return -1;
+  }
+  function cartPrinted(){
+    return cart.some(function(it){ return PRODUCTS[it.i].t !== "PDF"; });
+  }
+  function cartTotal(){
+    return cart.reduce(function(sum,it){ return sum + PRODUCTS[it.i].p*it.q; }, 0);
+  }
 
-  function render(){
-    var p = cur();
-    sumName.textContent = p.n;
-    sumType.textContent = p.t;
-    sumUnit.textContent = p.p;
-    qVal.textContent = ar(qty);
-    if(p.img){
-      if(phBox){ phBox.remove(); phBox=null; }
-      sumImg.style.display="";
-      sumImg.src = p.img;
-    } else {
-      sumImg.style.display="none";
-      if(!phBox){
-        phBox=document.createElement("div");
-        phBox.className="shot empty";
-        phBox.style.width="100%";
-        phBox.style.height="100%";
-        phBox.style.aspectRatio="auto";
-        sumShot.appendChild(phBox);
-      }
-      phBox.innerHTML="<span>"+p.n+"</span><small>ماما MeMo</small>";
+  function addItem(i){
+    if(i<0 || !PRODUCTS[i]){ return; }
+    var found=false;
+    for(var k=0;k<cart.length;k++){
+      if(cart[k].i===i){ if(cart[k].q<20){ cart[k].q++; } found=true; break; }
     }
-    sTot.textContent = (p.p * qty) + " LE";
-    var need = isPrinted();
+    if(!found){ cart.push({i:i, q:1}); }
+    eCart.classList.remove("show");
+    renderCart();
+  }
+  function setQty(pos,d){
+    var it=cart[pos]; if(!it){ return; }
+    it.q=Math.max(1, Math.min(20, it.q+d));
+    renderCart();
+  }
+  function removeItem(pos){
+    cart.splice(pos,1);
+    renderCart();
+  }
+
+  function cartRow(it,pos){
+    var p=PRODUCTS[it.i];
+    var row=document.createElement("div");
+    row.className="crow";
+
+    var th=document.createElement("div");
+    if(p.img){
+      th.className="th";
+      var im=document.createElement("img");
+      im.src=p.img; im.alt=""; th.appendChild(im);
+    } else {
+      th.className="th empty";
+      th.textContent=p.n;
+    }
+
+    var mid=document.createElement("div");
+    var h=document.createElement("h4"); h.textContent=p.n;
+    var meta=document.createElement("div"); meta.className="meta";
+    meta.textContent=p.t+" · "+p.p+" LE";
+    mid.appendChild(h); mid.appendChild(meta);
+
+    var side=document.createElement("div"); side.className="side";
+    var q=document.createElement("div"); q.className="qty";
+    var minus=document.createElement("button"); minus.type="button"; minus.textContent="−";
+    minus.setAttribute("aria-label","أنقص الكمية");
+    minus.addEventListener("click", function(){ setQty(pos,-1); });
+    var val=document.createElement("span"); val.textContent=ar(it.q);
+    var plus=document.createElement("button"); plus.type="button"; plus.textContent="+";
+    plus.setAttribute("aria-label","زود الكمية");
+    plus.addEventListener("click", function(){ setQty(pos,1); });
+    q.appendChild(minus); q.appendChild(val); q.appendChild(plus);
+
+    var del=document.createElement("button");
+    del.type="button"; del.className="del"; del.textContent="شيل";
+    del.addEventListener("click", function(){ removeItem(pos); });
+
+    side.appendChild(q); side.appendChild(del);
+    row.appendChild(th); row.appendChild(mid); row.appendChild(side);
+    return row;
+  }
+
+  function renderCart(){
+    cartEl.innerHTML="";
+    cartEmpty.style.display = cart.length ? "none" : "";
+    cart.forEach(function(it,pos){ cartEl.appendChild(cartRow(it,pos)); });
+    sTot.textContent = cartTotal()+" LE";
+    var need = cartPrinted();
     hGov.textContent = need ? "(مطلوبة للتوصيل)" : "(اختيارية للنسخة الرقمية)";
     hAddr.textContent = need ? "(مطلوب للتوصيل)" : "(اختياري للنسخة الرقمية)";
   }
 
-  document.getElementById("q-plus").addEventListener("click", function(){ if(qty<20){ qty++; render(); } });
-  document.getElementById("q-minus").addEventListener("click", function(){ if(qty>1){ qty--; render(); } });
-  sel.addEventListener("change", function(){ qty=1; render(); });
-  render();
+  function goToCart(){
+    var sec=document.getElementById("order-form");
+    if(sec && sec.scrollIntoView){ sec.scrollIntoView({behavior:"smooth", block:"start"}); }
+    cartEl.classList.remove("flash");
+    void cartEl.offsetWidth;
+    cartEl.classList.add("flash");
+  }
+
+  addSel.addEventListener("change", function(){
+    if(addSel.value===""){ return; }
+    var i=Number(addSel.value);
+    addSel.value="";
+    addItem(i);
+  });
+
+  renderCart();
 
   document.querySelectorAll(".wa").forEach(function(b){
-    b.addEventListener("click", function(){
-      var msg="أطلب من موقع ماما MeMo: "+b.getAttribute("data-name")+" — "+b.getAttribute("data-type")+" — "+b.getAttribute("data-price")+" LE.";
-      window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank");
+    b.addEventListener("click", function(ev){
+      ev.preventDefault();
+      addItem(findIndex(b.getAttribute("data-name"), b.getAttribute("data-type")));
+      goToCart();
     });
   });
 
   document.querySelectorAll("[data-preselect]").forEach(function(el){
-    el.addEventListener("click", function(){
-      var n=el.getAttribute("data-preselect"), t=el.getAttribute("data-type")||"";
-      for(var i=0;i<PRODUCTS.length;i++){
-        if(PRODUCTS[i].n===n && PRODUCTS[i].t===t){ sel.value=String(i); sel.dispatchEvent(new Event("change")); break; }
-      }
+    el.addEventListener("click", function(ev){
+      ev.preventDefault();
+      addItem(findIndex(el.getAttribute("data-preselect"), el.getAttribute("data-type")||""));
+      goToCart();
     });
   });
 
@@ -675,7 +740,8 @@ footer{color:var(--muted);font-size:.78rem;padding:var(--s5) 0 112px;margin-top:
 
   form.addEventListener("submit", function(ev){
     ev.preventDefault();
-    var need = isPrinted(), ok = true;
+    var need = cartPrinted(), ok = true;
+    if(!cart.length){ eCart.classList.add("show"); ok = false; } else { eCart.classList.remove("show"); }
     ok = mark(nameEl, eName, !nameEl.value.trim()) && ok;
     ok = mark(phoneEl, ePhone, !validPhone(phoneEl.value)) && ok;
     if(need){
@@ -686,7 +752,6 @@ footer{color:var(--muted);font-size:.78rem;padding:var(--s5) 0 112px;margin-top:
     }
     if(!ok){ return; }
 
-    var p = cur(), sub = p.p*qty;
     var phone = phoneEl.value.replace(/[^0-9]/g,"");
     var lines = [
       "أوردر جديد من موقع ماما MeMo",
@@ -695,10 +760,12 @@ footer{color:var(--muted);font-size:.78rem;padding:var(--s5) 0 112px;margin-top:
     ];
     if(gov.value){ lines.push("المحافظة: "+gov.value); }
     if(addrEl.value.trim()){ lines.push("العنوان: "+addrEl.value.trim()); }
-    lines.push("المنتج: "+p.n+" ("+p.t+")");
-    lines.push("الكمية: "+qty);
-    lines.push("سعر الوحدة: "+p.p+" LE");
-    lines.push("الإجمالي: "+sub+" LE");
+    lines.push("الطلب:");
+    cart.forEach(function(it){
+      var p=PRODUCTS[it.i];
+      lines.push("• "+p.n+" ("+p.t+") × "+it.q+" = "+(p.p*it.q)+" LE");
+    });
+    lines.push("الإجمالي: "+cartTotal()+" LE");
     if(notesEl.value.trim()){ lines.push("ملاحظات: "+notesEl.value.trim()); }
 
     window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(lines.join("\n")),"_blank");
