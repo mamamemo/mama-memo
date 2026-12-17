@@ -72,6 +72,9 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(1.95rem,7.4vw,2.85
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s5) var(--s2)}
 .item .shot{aspect-ratio:3/4;border-radius:var(--r);overflow:hidden;background:var(--tile)}
 .item .shot img{width:100%;height:100%;object-fit:cover}
+.item.feature{margin-top:var(--s5)}
+.item.feature .shot{aspect-ratio:auto}
+.item.feature .shot img{height:auto;object-fit:contain;display:block}
 .shot.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px;text-align:center}
 .shot.empty span{font-size:.84rem;font-weight:600;line-height:1.5;color:#5d5851}
 .shot.empty small{font-size:.68rem;font-weight:600;color:var(--gold);letter-spacing:.04em}
@@ -330,15 +333,6 @@ footer{color:var(--muted);font-size:.78rem;padding:var(--s5) 0 112px;margin-top:
         </div>
       </article>
 
-      <article class="item">
-        <div class="shot"><img src="cover-roza.png" alt="غلاف روزا روزا"></div>
-        <h3>روزا روزا</h3>
-        <p class="spec">١٦ صفحة · A4</p>
-        <div class="buy">
-          <button class="wa" data-name="روزا روزا" data-type="مطبوع" data-price="95">اطلبي مطبوع 95 LE</button>
-          <button class="wa alt" data-name="روزا روزا" data-type="PDF" data-price="55">اطلبي PDF 55 LE</button>
-        </div>
-      </article>
 
       <article class="item">
         <div class="shot"><img src="cover-nour-farfour.jpg" alt="غلاف نور وفرفور في وادي الغيوم"></div>
@@ -351,6 +345,17 @@ footer{color:var(--muted);font-size:.78rem;padding:var(--s5) 0 112px;margin-top:
       </article>
 
     </div>
+
+      <article class="item feature">
+        <div class="shot"><img src="cover-roza.png" alt="غلاف روزا روزا"></div>
+        <h3>روزا روزا</h3>
+        <p class="spec">١٦ صفحة · A4</p>
+        <div class="buy">
+          <button class="wa" data-name="روزا روزا" data-type="مطبوع" data-price="95">اطلبي مطبوع 95 LE</button>
+          <button class="wa alt" data-name="روزا روزا" data-type="PDF" data-price="55">اطلبي PDF 55 LE</button>
+        </div>
+      </article>
+
     <p class="note">سعر الإطلاق لأول ٢٠ نسخة من كل قصة.</p>
   </section>
 
